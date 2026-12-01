@@ -3,6 +3,8 @@ import './App.css';
 import logo from './logo.svg';
 
 import Question from './components/Question';
+import ProgressBar from './components/ProgressBar';
+import Result from './components/Result';
 
 import { useState } from 'react';
 
@@ -61,6 +63,16 @@ const questions =
          correct_answer: 3
      },
      {
+         question: "Можно ли передать в функцию указатель на указатель по указателю?",
+         answers:
+         [
+             "Да.",
+             "Нет.",
+             "Наверное.",
+         ],
+         correct_answer: 1
+     },
+     {
          question: "Можно ли передать в функцию указатель на указатель по ссылке?",
          answers:
          [
@@ -75,15 +87,23 @@ const questions =
 function App()
 {
     const [step, setStep] = useState(0);
+    const [correctAnswers, setCorrectAnswers] = useState(0);
+
     const question = questions[step];
 
     const onClickAnswer = (answer) =>
     {
-        if(step < questions.length-1)setStep(step + 1);
+        setStep(step + 1);
+        if (questions[step].correct_answer == answer) setCorrectAnswers(correctAnswers + 1);
     }
     return (
-        <main>    
-            <Question question={question} onClickAnswer={ onClickAnswer } />
+        <main>
+            <ProgressBar percent={step / questions.length * 100} />
+            {
+                step < questions.length ?
+                    <Question question={question} onClickAnswer={onClickAnswer} />
+                    : <Result correctAnswers={correctAnswers} total={questions.length} />
+            }
         </main>
     );
 }
