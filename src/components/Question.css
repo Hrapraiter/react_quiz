@@ -1,0 +1,39 @@
+﻿body
+{
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background-color:#00CCFF;
+    /*background-color:rgb(0% ,80%, 100%);*/
+}
+main
+{
+    width:420px;
+    margin-top:200px;
+    background-color:white;
+    padding:40px 50px;
+    border-radius:10px;
+    box-shadow:0px 0px 32px 8px #01588A;
+
+}
+.content
+{
+    ul
+    {
+        list-style: none;
+        padding: 0px;
+        margin-top: 38px;
+    }
+    li
+    {
+        box-shadow: 0px 0px 4px 1px #01588A;
+        border-radius: 8px;
+        margin: 24px 0px;
+        padding: 8px;
+        cursor: pointer;
+    }
+    li:hover
+    {
+        box-shadow: 0px 0px 16px 4px #01588A;
+    }
+}
